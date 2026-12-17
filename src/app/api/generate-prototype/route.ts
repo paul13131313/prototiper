@@ -120,7 +120,8 @@ ${usedPhotoIds.length > 0 ? `- 以下の写真IDは既に使用済みなので�
 - 写真の上にオーバーレイ（半透明の色やグラデーション）をかけてテキストを読みやすくする`;
 
     const message = await anthropic.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-sonnet-5-5",
+      ...({ thinking: { type: "between_tools" } } as object),
       max_tokens: 8000,
       messages: [{ role: "user", content: prompt }],
     });
